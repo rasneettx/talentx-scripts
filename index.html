@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentX Video Scripts</title>
+<style>
+  :root{
+    --ink:#1a1d21; --muted:#5f6b76; --line:#e6e8ec; --bg:#f6f7f9;
+    --card:#ffffff; --accent:#1f7a5a; --accent-soft:#e7f3ee; --hook:#fff6e9; --hookline:#e9a23b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header{background:var(--accent);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px}
+  header p{margin:6px 0 0;opacity:.9;font-size:15px}
+  .controls{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 0}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .filters button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:7px 13px;border-radius:999px;font-size:13.5px;cursor:pointer;font-weight:500;white-space:nowrap}
+  .filters button:hover{border-color:var(--accent)}
+  .filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .count{font-size:13px;color:var(--muted);margin:10px 2px 0}
+  main{padding:22px 0 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px;scroll-margin-top:90px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;letter-spacing:.2px;text-transform:uppercase}
+  .num{float:right;color:#c2c8cf;font-size:13px;font-weight:700}
+  .card h2{margin:11px 0 0;font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .reclabel{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  .multi{margin:13px 0 4px;background:var(--hook);border-left:3px solid var(--hookline);border-radius:0 8px 8px 0;padding:10px 13px;font-size:13.5px;color:#7a5310}
+  .multi b{color:#5e3f08}
+  .hook{position:relative;background:var(--hook);border:1px solid #f3e2c4;border-radius:10px;padding:12px 14px 12px 40px;margin:8px 0;font-size:16.5px;font-weight:600}
+  .hook .hn{position:absolute;left:13px;top:11px;width:20px;height:20px;border-radius:50%;background:var(--hookline);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .hooksingle{padding-left:14px}
+  .body{margin-top:10px}
+  .body p{margin:0 0 9px;font-size:16px}
+  .body p:last-child{margin-bottom:0}
+  .toolbar{display:flex;gap:10px;margin-top:8px}
+  .toolbar button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:9px;font-size:13px;cursor:pointer;font-weight:500}
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 0 40px}
+  @media print{
+    .controls,.toolbar,header p{display:none}
+    body{background:#fff} .card{break-inside:avoid;border-color:#ccc}
+    header{background:#fff;color:#000;border-bottom:2px solid #000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>TalentX video scripts</h1>
+    <p>For recording. Filter by theme. Hook-test scripts are marked.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="toolbar">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button onclick="expandAllThemes()">Show all themes</button>
+  </div>
+  <div id="list"></div>
+</main>
+
+<footer class="wrap">TalentX &middot; scripts finalised 13 June 2026</footer>
+
+<script>
+const THEMES = [
+  ["all","All scripts"],
+  ["skills","Skills shortage"],
+  ["growth","Why hiring drives growth"],
+  ["gut","Stop hiring on gut feel"],
+  ["recruiter","The anti-recruiter"],
+  ["badhire","The cost of a bad hire"],
+  ["proof","Proof and ROI"],
+  ["life","Get your life back"]
+];
+const THEME_NAME = Object.fromEntries(THEMES.map(t=>t));
+
+const S = [
+  {t:"skills", title:"I can't find good people",
+   hooks:[`"I just can't find good people." We hear it every single week.`],
+   body:[`And every week we go and find them. The client always says the same thing afterwards: "I didn't think this person existed."`,`There's no skills shortage. There's a shortage of businesses that hire with a real system. We've proved it across 56 industries, 92% of the time.`,`Book a free 15-minute call and meet the hire who proves it.`]},
+
+  {t:"skills", title:"Australia has a skills shortage",
+   hooks:[`"Australia has a skills shortage." Honestly, we're tired of hearing it. Because we've proved it wrong over and over.`],
+   body:[`Here's the truth nobody in recruiting wants to say out loud. The good people are out there. Your job ad just isn't reaching them, and your screening can't spot them.`,`99% of the people we place come straight from the ad.`,`Book a free 15-minute call and we'll prove it on your next role.`]},
+
+  {t:"skills", title:"The recruiter's excuse",
+   hooks:[`"It's a tough market, there's a skills shortage." That's the line your recruiter feeds you right before they fail to fill the role.`],
+   body:[`Here's the truth they won't tell you: the good people are out there, your job ad is just pulling in the wrong ones. Our ads repel the time-wasters and bring the high performers to the top. Then our screening process makes sure they're a great fit, and likely to stay with you for twelve months or more.`,`That's how we hit a 92% success rate while everyone else blames the market.`,`Book a free 15-minute call. We'll prove the shortage wrong on your next role.`]},
+
+  {t:"growth", title:"Triple your revenue: the six-step process",
+   hooks:[`Here's how you could triple your revenue in the next 12 months. It's got nothing to do with a new product or more marketing.`],
+   body:[`It comes down to one thing: the people you hire. Every business that outgrows its competitors has better people in the key seats. Here's exactly how you hire them.`,`Step one. Start with the result, not the job description. Write down what this person must achieve in 12 months.`,`Step two. Write an ad that filters for you. The right ad pulls in high performers and turns away time-wasters.`,`Step three. Don't trust the interview. Charm isn't competence. Test what they actually know.`,`Step four. Ask for evidence. Make them show you what they've actually done, not the rehearsed version.`,`Step five. Reference check like your business depends on it. It does.`,`Step six. Set them up to win. Clear role, real targets, real accountability.`,`Run this on every hire, and here's what happens: one of our clients put one person in one seat and took a department from $355k to $3.1 million in a year.`,`You can run this yourself, it's all here. Or you can hand it to the people who built it. We've run this exact system across 56 industries in Australia, and 92% of the people we place are still there and performing a year later. Click the link below and let's talk.`]},
+
+  {t:"growth", title:"There's no hope for your business",
+   hooks:[`There is no hope for your business. Not for those growth targets you've set. Unless (pause) you have a system to hire amazing people on demand, instead of luck.`],
+   body:[`Here's the thing. Most businesses hire the same way: a resume, an interview, a gut feel. Then they cross their fingers. That's not a system, that's a coin flip.`,`We replaced the coin flip with a repeatable process: an ad that attracts the right people, screening that sees past the charm, and reference checks that actually dig. We've placed hundreds of high performers this way, and 92% of them are still there and performing a year later.`,`You can have the biggest goals in the world, but if your hiring is luck, your growth is luck. If you're done gambling on people, book a free 15-minute call and we'll show you how the system would work on your next hire.`]},
+
+  {t:"growth", title:"High performers as the majority",
+   hooks:[`What if high performers weren't the exception in your team? What if they were the majority?`,`Right now, the top 10% of your team is carrying the other 90%. That's not a people problem. That's a hiring problem.`],
+   body:[`High performers don't need to be managed into doing their job. They take work off your plate. They want targets. They want to be measured. They go looking for problems to solve before you even know the problem exists.`,`The question isn't whether you want more of them. The question is whether your hiring process can actually find them. Ours can. More than nine in every ten people we place are still there and performing a year later.`,`At TalentX we hire you actual high performers. If you want to learn more, book a call. We'll tell you whether we can help. And if we can't, we'll tell you that too.`]},
+
+  {t:"growth", title:"How much higher could you aim",
+   hooks:[`How much more money could you make if you knew, with near certainty, that the people you hired would actually perform?`],
+   body:[`Most founders cap their ambition based on who they think they can get. They set targets around the team they have, not the team they want. Because hiring has burned them enough times that they've stopped expecting much from the process.`,`Here's what changes when you hire well: work gets taken off your plate instead of added to it. Standards lift across the whole team. The business becomes something you can actually grow, not just manage.`,`At TalentX, we help founders achieve their business goals through excellent hiring. Not just a filled position. The right person, in the right role, someone who's still there and performing a year later.`,`Suspicious? Good. We'd rather earn your trust than oversell you upfront. Book a call and see for yourself.`]},
+
+  {t:"growth", title:"Have you shrunk your targets",
+   hooks:[`Have you ever shrunk your business targets? Not because you wanted to, but because you felt that's the max your team could achieve.`],
+   body:[`You know what the business is capable of. You've just stopped aiming there, because you don't trust that the people around you can get you there.`,`So you shrink the target. You make it achievable with what you've got. And you call it realistic.`,`This is a hiring problem. This is what wrong hires truly cost you.`,`At TalentX, we hire people who make you aim higher, not lower. Our clients stop building around limitations and start building toward what's actually possible.`,`Book a call, and let's talk about what your real target should be.`]},
+
+  {t:"gut", title:"You use data for everything except hiring",
+   hooks:[`You track the numbers on everything that matters in your business. So why is the most expensive decision you make, who you hire, still a gut feel?`],
+   body:[`Finances: P&L, profitability, forecasting. Marketing: click-through rates, conversion, ROI. Ops: capacity, KPIs, targets. Every decision, backed by data.`,`Except the one that costs you most when it's wrong. The people you hire. That one you do on a first impression of a stranger.`,`TalentX runs a full screening process, so you're choosing on real evidence, not a feeling. Our placements are still there and performing a year later.`,`If you're done gambling on people, book a free 15-minute call and we'll walk you through how it works.`]},
+
+  {t:"gut", title:"Stop hiring people you like",
+   hooks:[`Stop hiring people you like. (pause) This might sound counterintuitive, but if you want to hire great people, listen up.`,`Stop hiring people with great first impressions.`],
+   body:[`Seriously. It's killing your business.`,`We sit across from someone, they're warm, they're confident, they interview well, and we decide that means they can do the job. Then three months in, they're lovely to have around and completely useless.`,`At TalentX, we hire for what actually matters: whether someone will perform in your role, in your business, under real conditions. Our placements deliver. Not because we found nice people. Because we found the right ones.`,`Book a call, and let's find you someone who actually performs.`]},
+
+  {t:"gut", title:"Great on paper, performed like a flog",
+   hooks:[`Sick of hiring people who look great in the interview but don't do well in the job?`,`How many times have you hired someone who looked great on paper but turned out to be a flog?`],
+   body:[`You've done the interviews, trusted your gut, gone off the resume, and still ended up with someone who can't do the job.`,`It's not your fault. Interviews reward people who are good at interviews. Not the ones who'll actually perform on the job.`,`That's exactly why we built TalentX. We don't hire on charm or a polished CV. We test whether someone will actually perform in your role, in your business, under real conditions.`,`Book a call, and let's find you someone who delivers.`]},
+
+  {t:"gut", title:"CVs are pointless",
+   hooks:[`That CV of the candidate you're trying to hire might be the least honest thing in the room.`],
+   body:[`A CV is the candidate's sales tool. It's written to make you think they're perfect for the job. You don't even know who wrote it, and 78% of candidates lie on it.`,`Think about it. If a CV actually told you who could do the job, nobody would ever make a bad hire. Yet here we are.`,`So we don't rely on it. We dig. We test what they actually know, we check what they've actually done, and we only put forward the ones who hold up. That's exactly what's helped businesses across 56 industries in Australia find people who genuinely perform.`,`Want to see what hiring on real evidence looks like, instead of a sales pitch? Book a free 15-minute call.`]},
+
+  {t:"gut", title:"Interviews like a star, works like a stranger",
+   hooks:[`Ever hired someone who smashed the interview, then couldn't do the job?`,`The best candidate you ever interviewed turned into your worst hire. Here's why it keeps happening.`,`Hiring someone off an interview only tells you one thing: they're good at interviews.`,`Stop hiring on interviews.`],
+   body:[`Here's the problem. An interview is a performance. Anyone can rehearse the answers, hold eye contact, and say all the right things for forty-five minutes. You walk out impressed. A few months later, nothing's moved.`,`That's why we don't trust the interview. Every candidate goes through our deep screening. We profile their personality, so charm and nerves can't fool you. We test what they actually know, before you fall for a good talker. We make them show real evidence of how they've performed, not the rehearsed version.`,`So the person who turns up on day one is the person who can actually do the job. That's how our placements are still there and performing a year later.`,`Book a free 15-minute call, and stop letting a good interview pick your team.`]},
+
+  {t:"recruiter", title:"The three-question recruiter test",
+   hooks:[`If you want a recruiter that doesn't suck, ask them this.`,`Three questions to ask any recruiter before you give them a cent.`,`Before you hand a recruiter your next hire, make them pass this test first.`],
+   body:[`Number one: will you guarantee never to re-poach the person you place with me? Sounds insane you'd have to ask. But most recruiters will headhunt the same person they put in your business six months later, so they can bill twice. Get it in writing.`,`Number two: what percentage of your placements stay 12 months or more? If their whole job is finding great people, this should be an easy answer. If they hesitate, that's your answer.`,`Number three: will you replace them within 12 months if it doesn't work out? We do. Because if the hire fails, that's on us.`,`Ask any recruiter these three questions. The good ones won't flinch. We never do. Book a call and put us to the test.`]},
+
+  {t:"recruiter", title:"Why we don't charge commission",
+   hooks:[`Recruiters have zero motivation to negotiate a fair wage with a candidate they're hiring for you. Here's why.`],
+   body:[`Most recruiters charge commission, a percentage of the salary. So they've got zero motivation to negotiate you a fair wage. The higher the salary, the bigger their cheque.`,`We're the opposite. One fixed fee, agreed up front. We've got no stake in the salary, so we negotiate the right wage: enough to land you a high performer, and not a dollar wasted. That's how our clients save an average of $9,000 a hire compared to commission-based recruiters.`,`So before you pay another percentage-based fee, book a free 15-minute call and we'll show you what you'd save.`]},
+
+  {t:"recruiter", title:"The re-poaching secret",
+   hooks:[`Know this dirty little secret before you hire through a recruiter, or you'll pay twice for the same person while your best people keep vanishing.`],
+   body:[`Here's the thing about high performers. They're easy to place, and they're hard to come by. Which makes them a cash cow for recruiters.`,`A recruiter places one with you. Collects the fee. Six months later, they poach that same person back out and sell them to someone else. Another fee. Then again. The same few great people, recycled from business to business, billed every time.`,`That's why good people feel impossible to find. They're not missing. They're being recycled.`,`At TalentX, we don't play that game. The people we place with you are yours. We guarantee that in writing: we will never poach them. And if they leave within 12 months, we replace them free.`,`Book a free 15-minute call, and let's get you people who actually stay.`]},
+
+  {t:"recruiter", title:"One of the least trusted professions",
+   hooks:[`Recruiters might be one of the least trusted people you'll deal with in business. And as a recruiter myself, I reckon that's fair.`],
+   body:[`Because here's how a lot of them work. They charge a percentage of the salary, so they earn more every time you overpay. They bombard you with random CVs. They vanish the moment the invoice clears. And some will poach the very same person they placed with you, while you're left wondering why your best people keep leaving.`,`We built TalentX to be the opposite. One fixed fee, agreed up front. No commission. We screen hard and send you the few who can actually do the job. We don't disappear, and we don't poach.`,`If you don't trust recruiters, good. Book a call and let us earn it.`]},
+
+  {t:"recruiter", title:"Recruiters vanish, we stay",
+   hooks:[`Most recruiters disappear the day the invoice clears. That's the day our work starts.`],
+   body:[`Because here's the thing nobody tells you. A great hire dropped into a chaotic business still fails. No clear role, no targets, no way to see how they're tracking, and even the best person drifts.`,`So when we place someone, we help you build the environment they perform in. A clearly defined role, so they know exactly what they own. Real KPIs, so performing isn't a matter of opinion. A dashboard, so you can see the numbers without chasing anyone. Proper accountability, so good work gets noticed and problems get caught early, not at month six.`,`That's why our placements are still there and performing a year later. Still there. Performing. Not toxic.`,`Book a free 15-minute call, and let's set your next hire up to actually deliver.`]},
+
+  {t:"badhire", title:"Months you can't undo",
+   hooks:[`To fire a bad hire in Australia, you'll spend months performance-managing, documenting every mistake, and hoping Fair Work takes your side.`],
+   body:[`And that's just to get rid of them.`,`A bad hire isn't a wasted salary. It's not the recruitment cost. It's not one bad month.`,`It's turmoil. In your business. In your team. In your head.`,`The good people pick up the slack, then quietly start looking elsewhere. Your momentum stalls. You stop growing and start babysitting a problem that's still sitting in your office.`,`You can't undo it. You can only prevent it. Hire right the first time, with a real system, and you skip all of it.`,`That's us. Our placements are still there and performing a year later, every one backed by a 12-month free replacement guarantee.`,`Book a free 15-minute call, and get the hire you never have to undo.`]},
+
+  {t:"badhire", title:"I'd never have hired her",
+   hooks:[`"I'd never have hired her in the first place."`],
+   body:[`That's a real Aussie business owner, stuck with a hire he can't remove.`,`Because nobody warns you about this part. In Australia, a bad hire isn't something you just undo. It's months of performance-managing. Documenting every conversation. Hoping Fair Work sees it the way you do. And all that time, the wrong person is sitting in a seat your business needs.`,`We make sure you never have to say that sentence. Our screening goes deep before anyone gets near your payroll. Real testing, real reference checks, proof they can do the job, not just talk about it.`,`That's why our placements are still there and performing a year later. And if a hire leaves inside 12 months, we run the whole process again, free.`,`The fix isn't getting better at removing bad hires. It's never making one. Book a free 15-minute call.`]},
+
+  {t:"badhire", title:"A bad hire can eat a year",
+   hooks:[`A bad hire can quietly eat a year of your business. Let me show you how.`,`A bad hire doesn't cost you a salary. It costs you a year.`,`The best interview you ever sat through became your worst hire.`],
+   body:[`Picture this. You're hiring for a key role, and one candidate nails the interview. Warm, confident, all the right answers. You like them. You hire them.`,`Three months in, the cracks show. The work's late. The excuses start. You tell yourself they'll come good. They don't.`,`Now you're stuck. You can't just let them go, so you start managing them instead of growing your business. Your good people cover for them, get frustrated, and one quietly starts looking.`,`A year later you finally move them on. But the damage is done. A lost year, a rattled team, and you're right back where you started, hiring for the same role.`,`All because one interview fooled you. We make sure it doesn't. We test what people can actually do, long before they reach your payroll. That's why our placements are still there and performing a year later.`,`Book a free 15-minute call, and let's make sure your next hire isn't the one that costs you a year.`]},
+
+  {t:"badhire", title:"One bad hire can...",
+   hooks:[`One bad hire can...`],
+   body:[`One. Cost you the whole team, not one salary.`,`Two. Make your best people quit. Not the job, the person you hired.`,`Three. Cost you a year, not a month.`,`Four. Leave you with months you can't undo.`,`See the pattern? The wage is the cheapest part of a bad hire. The expensive part is everything you lose before you finally admit it.`,`Now flip it. Hiring doesn't have to be a gamble. We hire with a proper system: deep screening, real reference checks, hard data before anyone gets near your team. That's why our placements are still there and performing a year later.`,`Your next hire will be one or the other. Book a free 15-minute call and make sure it's the right one.`]},
+
+  {t:"badhire", title:"The toxic hire",
+   hooks:[`One toxic hire doesn't cost you one salary. It costs you the whole team.`,`Your best people didn't quit the job. They quit the person you hired.`],
+   body:[`Good people will put up with long hours and hard weeks. What they won't put up with is the person who makes every day miserable. So they leave. The best ones first.`,`And once a toxic hire is in, getting them out is brutal. Months of performance-managing, documenting everything, hoping Fair Work agrees with you. The cheapest fix is to never let them in.`,`That's why a TalentX placement only counts when it passes three tests at twelve months: still in the role, performing, and not toxic. More than nine in ten of ours pass all three. And if they leave inside 12 months, we run the whole process again, free.`,`Book a free 15-minute call, and protect the team you've already got.`]},
+
+  {t:"badhire", title:"The true cost of a bad hire",
+   hooks:[`A bad hire doesn't cost you a salary. It costs you a year.`,`The wage is the cheapest part of a bad hire. The expensive part is the months you lose before you finally admit it.`,`A bad hire isn't a wasted salary. It's months you can't undo.`],
+   body:[`Do the maths. The salary is just the entry fee. Add the months of training. The work you quietly redo yourself. The hours your best people burn carrying someone who can't keep up. Then add the restart: a new job ad, more interviews, months back at square one.`,`None of that time comes back. The fix isn't firing faster. It's hiring right the first time.`,`Our placements are still there and performing a year later, proved across 56 industries in Australia. And if they leave inside 12 months, we run the whole process again, free.`,`Book a free 15-minute call, and let's get your next hire right the first time.`]},
+
+  {t:"proof", title:"The 9x hire",
+   hooks:[`One high-performing hire took this department from $355k to $3.1 million in twelve months.`],
+   body:[`Real client. Commercial construction. They had a department doing $355k a year. We put one person, the right person, into one seat. Twelve months later, that same department did $3.1 million.`,`Same business. Same market. Same team around them. The only thing that changed was who was sitting in the chair.`,`That's what one right seat does. It doesn't just cover its own salary, it lifts everything around it. And it wasn't luck. It's a system we've proven across 56 industries in Australia, and our placements are still there and performing a year later.`,`Book a free 15-minute call, and let's find the one hire that changes your numbers.`]},
+
+  {t:"proof", title:"The growth bottleneck",
+   hooks:[`The only thing between you and your next million is the right person, in the right seat of your business.`],
+   body:[`Think about the goal you set at the start for your business. The one you're not going to hit. Now be honest about why. It's not the market. It's not your product. It's a seat in your business the right person has never sat in.`,`Get that one seat right, and everything downstream moves. We've seen it again and again. Emora, a building company, and RFP, commercial painters, each roughly doubled their revenue off one great hire.`,`That's what we do. We find the person your goals are waiting on, and our placements are still there and performing a year later.`,`Book a free 15-minute call, and let's clear the bottleneck.`]},
+
+  {t:"proof", title:"Works in your industry too",
+   hooks:[`Think your industry is too hard to hire for? We've proven this in 56 of them.`,`Construction, civil, plumbing, mining, property. Same system. Same result.`],
+   body:[`You're thinking your roles are different. That we won't find people in your industry. Every owner thinks that.`,`Here's the truth. Your industry is specific. Your hiring problem isn't. Great hiring was never about industry knowledge. It's a system: the right ad, screening that sees past the charm, reference checks that actually dig. That system doesn't care what you sell.`,`We've placed managers and high performers across construction, civil, engineering, mining and property, 56 industries in all, and our placements are still there and performing a year later. A builder and a commercial painter each roughly doubled their revenue off one great hire. Different trades, same system.`,`So if you're still thinking "yeah, but our roles are different", good. Every one of those 56 industries thought that once.`,`Book a free 15-minute call, and bring us your hardest role.`]},
+
+  {t:"proof", title:"Hope is not a hiring strategy",
+   hooks:[`If your best employee quit tomorrow, could you replace them? Or would you just hope?`],
+   body:[`Most hiring runs on luck. You post the ad, trust your gut in the interview, and cross your fingers. Sometimes it works. Mostly it doesn't, and you pay for it for months.`,`We don't do luck. We run a system. Every candidate gets profiled, tested, and properly reference checked before they get anywhere near your business. Same process, every role, proved across 56 industries in Australia.`,`The result: our placements are still there and performing a year later. And if it doesn't work out inside 12 months, we run the whole process again, free.`,`Hope can't promise you that. A system can. Book a free 15-minute call.`]},
+
+  {t:"proof", title:"It's your job ad, not the talent pool",
+   hooks:[`You don't have a hiring problem. You have a job ad problem.`,`99% of the people we place come straight from the job ad. Yours is quietly repelling them.`,`One hire took a department from $355k to $3.1 million in a year. Your job ad can do far more than it's doing.`],
+   body:[`Your job ad is the doorway to your business. Most owners treat it like a formality: copy the last one, list the duties, post it, pray. Then they blame the talent pool when the wrong people walk through.`,`Here's the number that changes everything. Ninety-nine per cent of the people we place come straight from the job ad. Not headhunting. Not some secret database. The ad. Written right, it does the screening for you. It pulls the high performers in and turns the time-wasters away before they ever hit your inbox.`,`That's how our placements are still there and performing a year later, across 56 industries in Australia.`,`So stop blaming the market. Fix the doorway. Book a free 15-minute call, and we'll show you what your ad should be saying.`]},
+
+  {t:"proof", title:"Your success is your high performers",
+   hooks:[`It doesn't matter how good your product or service is. Your success comes down to how many high performers you've got on your team.`],
+   body:[`Two businesses, same offer, same market. One's flying, one's flat. The difference is never the product. It's the people.`,`Emora are builders. RFP are commercial painters. Different trades, same story: each roughly doubled revenue off one great hire. Not a rebrand. Not more marketing. One high performer in the right seat.`,`That's what we find. And our placements are still there and performing a year later.`,`Your product's already good enough. Your team is the question. Book a free 15-minute call, and let's fix the answer.`]},
+
+  {t:"life", title:"Clone yourself in 30 days",
+   hooks:[`What if you could clone yourself in your business in the next 30 days?`,`You can't clone yourself. But in the next 30 days you could get the next best thing.`,`What if there were two of you in this business in 30 days? One to run it, one to grow it.`],
+   body:[`Think about it. Right now you're quoting the jobs, chasing the invoices, fixing the stuff-ups, answering every question before you've finished your coffee. The whole place runs on you. Which means it can only grow as fast as you can.`,`So imagine a clone. Someone who cares like you, thinks like you, gets it done like you. Can't be done, obviously. Science isn't there yet.`,`But here's the next best thing: the right senior hire. Not a warm body in a seat. Someone who takes whole chunks of the business off your plate and runs them better than you've had time to.`,`That's the hire we find you. And our placements are still there and performing a year later, so you get your time back and keep it.`,`Book a free 15-minute call, and let's find the second you.`]},
+
+  {t:"life", title:"A week without you touching it",
+   hooks:[`Imagine your business running a full week without you touching it. What would you do with that time?`],
+   body:[`Picture a Monday. Whether you're working or not doesn't even matter, because there's a high performer in every seat. Self-starters. Their mission lines up with yours. Their values line up with yours.`,`Picture a holiday where you don't check in once. You come back, and nothing's on fire. It actually grew while you were gone.`,`Picture waking up without that knot in your stomach. Who didn't show. What got missed. Which customer's filthy this morning.`,`That's not a fantasy. That's what happens when the right people run the right seats. Most owners think the gap between that life and theirs is more hours, or a new product. It's not. It's one right hire. Then another.`,`That's what we do. We find you people who take the business off your shoulders and actually carry it, and they're still there a year later.`,`Book a free 15-minute call, and let's get you your life back.`]},
+
+  {t:"life", title:"Get out of the weeds",
+   hooks:[`You didn't start your business to spend every week interviewing strangers.`,`Hiring is stealing the hours you should be spending growing the place.`],
+   body:[`Add up where your week actually goes. Writing the job ad. Wading through CVs. Sitting through interviews that go nowhere. Then starting all over again a few months later. Every one of those hours comes straight out of the only job that matters: growing the business. And out of the life you built the thing for in the first place.`,`Here's what one right hire changes. They take whole chunks of the work off your plate and run them better than you've had time to. You stop being the bottleneck. The business grows, and so does your time back.`,`And it's not a fluke. Our placements are still there and performing a year later, proved across 56 industries in Australia.`,`So get out of the weeds. Book a free 15-minute call, and let's find the hire that hands you your week back.`]}
+];
+
+let active = "all";
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function render(){
+  const list = document.getElementById("list");
+  const shown = S.map((s,i)=>({s,i})).filter(o=>active==="all"||o.s.t===active);
+  document.getElementById("count").textContent =
+    shown.length + (shown.length===1?" script":" scripts") + (active==="all"?" in total":" in this theme");
+  list.innerHTML = shown.map(({s,i})=>{
+    const multi = s.hooks.length>1;
+    const hooksHtml = s.hooks.map((h,hi)=>
+      `<div class="hook${multi?"":" hooksingle"}">${multi?`<span class="hn">${hi+1}</span>`:""}${esc(h)}</div>`
+    ).join("");
+    const recBox = multi
+      ? `<div class="multi"><b>Hook test.</b> Record the full video on Hook 1. For the other hooks, record just the hook on its own, we'll cut it onto the same body.</div>`
+      : "";
+    const bodyHtml = `<div class="body">${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`;
+    return `<div class="card">
+      <span class="num">${String(i+1).padStart(2,"0")}</span>
+      <span class="tag">${esc(THEME_NAME[s.t])}</span>
+      <h2>${esc(s.title)}</h2>
+      ${recBox}
+      <div class="reclabel">${multi?"Hooks":"Hook"}</div>
+      ${hooksHtml}
+      <div class="reclabel">Script</div>
+      ${bodyHtml}
+    </div>`;
+  }).join("");
+}
+
+function buildFilters(){
+  const f = document.getElementById("filters");
+  f.innerHTML = THEMES.map(([k,name])=>{
+    const n = k==="all"?S.length:S.filter(s=>s.t===k).length;
+    return `<button data-k="${k}" class="${k==="all"?"on":""}">${esc(name)} (${n})</button>`;
+  }).join("");
+  f.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    active=b.dataset.k;
+    f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.k===active));
+    render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function expandAllThemes(){active="all";buildFilters();render();window.scrollTo({top:0,behavior:"smooth"});}
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
